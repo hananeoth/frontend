@@ -1,0 +1,12 @@
+<h2>Liste des événements</h2>
+
+<ul>
+  <li *ngFor="let event of events">
+    <strong>{{ event.title }}</strong> ({{ event.date }})<br>
+    <small>{{ event.description }}</small><br>
+    <button (click)="editEvent.emit(event)">Modifier</button>
+    <button (click)="deleteEvent.emit(event.id)">Supprimer</button>
+  </li>
+</ul>
+
+<p *ngIf="events.length === 0">Aucun événement pour le moment.</p>

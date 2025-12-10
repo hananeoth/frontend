@@ -1,0 +1,25 @@
+<h2>Ajouter un Participant</h2>
+
+<form (ngSubmit)="save()">
+
+  <div>
+    <label for="name">Nom :</label><br>
+    <input id="name" type="text" [(ngModel)]="participant.name" name="name" required placeholder="Entrez le nom">
+  </div>
+  <br>
+
+  <div>
+    <label for="email">Email :</label><br>
+    <input id="email" type="email" [(ngModel)]="participant.email" name="email" required placeholder="Entrez l'email">
+  </div>
+  <br>
+
+  <div>
+    <label for="phone">Téléphone :</label><br>
+    <input id="phone" type="text" [(ngModel)]="participant.phone" name="phone" placeholder="Entrez le numéro de téléphone">
+  </div>
+  <br>
+
+  <button type="submit">Ajouter</button>
+</form>
+

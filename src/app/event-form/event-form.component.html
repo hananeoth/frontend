@@ -1,0 +1,15 @@
+<h2>{{ event ? 'Modifier un événement' : 'Ajouter un événement' }}</h2>
+
+<form (ngSubmit)="submit()">
+  <label>Titre :</label>
+  <input type="text" [(ngModel)]="title" name="title" required placeholder="Titre de l'événement">
+
+  <label>Description :</label>
+  <textarea [(ngModel)]="description" name="description" placeholder="Description"></textarea>
+
+  <label>Date :</label>
+  <input type="date" [(ngModel)]="date" name="date" required placeholder="inserer date">
+
+  <button type="submit">{{ event ? 'Mettre à jour' : 'Ajouter' }}</button>
+  <button type="button" *ngIf="event" (click)="cancel()">Annuler</button>
+</form>
