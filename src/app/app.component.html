@@ -1,0 +1,48 @@
+<h1>Gestion Journée Scientifique</h1>
+
+<!-- Notifications -->
+<app-notification [message]="notification"></app-notification>
+
+<!-- Gestion des Événements -->
+<h2>Événements</h2>
+
+<app-event-form [event]="selectedEvent" (save)="selectedEvent ? updateEvent($event) : addEvent($event)"
+    (cancelEdit)="cancelEventEdit()">
+</app-event-form>
+
+<app-event-list [events]="events" (editEvent)="editEvent($event)" (deleteEvent)="deleteEvent($event)">
+</app-event-list>
+
+<hr>
+
+<!-- Gestion des Participants -->
+<h2>Participants</h2>
+
+<app-participant-form [participant]="selectedParticipant"
+    (saveParticipant)="selectedParticipant ? updateParticipant($event) : addParticipant($event)"
+    (cancelEdit)="cancelParticipantEdit()">
+</app-participant-form>
+
+<!-- Tableau des Participants -->
+<div class="table-container" *ngIf="participants.length > 0">
+    <table class="styled-table">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let p of participants">
+                <td>{{ p.name }}</td>
+                <td>{{ p.email }}</td>
+                <td>
+                    <button class="btn-edit" (click)="editParticipant(p)">Modifier</button>
+                    <button class="btn-delete" (click)="deleteParticipant(p.id)">Supprimer</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<p *ngIf="participants.length === 0">Aucun participant enregistré.</p>

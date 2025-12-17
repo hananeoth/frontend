@@ -1,12 +1,27 @@
 <h2>Liste des événements</h2>
 
-<ul>
-  <li *ngFor="let event of events">
-    <strong>{{ event.title }}</strong> ({{ event.date }})<br>
-    <small>{{ event.description }}</small><br>
-    <button (click)="editEvent.emit(event)">Modifier</button>
-    <button (click)="deleteEvent.emit(event.id)">Supprimer</button>
-  </li>
-</ul>
+<div class="table-container" *ngIf="events.length > 0">
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>Titre</th>
+        <th>Date</th>
+        <th>Description</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let event of events">
+        <td>{{ event.title }}</td>
+        <td>{{ event.date }}</td>
+        <td>{{ event.description }}</td>
+        <td>
+          <button class="modifier-btn" (click)="editEvent.emit(event)">Modifier</button>
+          <button class="supprimer-btn" (click)="deleteEvent.emit(event.id)">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 <p *ngIf="events.length === 0">Aucun événement pour le moment.</p>

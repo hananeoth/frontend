@@ -26,46 +26,8 @@ export interface Event {
     ParticipantFormComponent,
     NotificationComponent
   ],
-  template: `
-    <h1>Gestion Journée Scientifique</h1>
-
-    <!-- Notifications -->
-    <app-notification [message]="notification"></app-notification>
-
-    <!-- Gestion des Événements -->
-    <h2>Événements</h2>
-
-    <app-event-form
-      [event]="selectedEvent"
-      (saveEvent)="selectedEvent ? updateEvent($event) : addEvent($event)"
-      (cancelEdit)="cancelEventEdit()">
-    </app-event-form>
-
-    <app-event-list
-      [events]="events"
-      (editEvent)="editEvent($event)"
-      (deleteEvent)="deleteEvent($event)">
-    </app-event-list>
-
-    <hr>
-
-    <!-- Gestion des Participants -->
-    <h2>Participants</h2>
-
-    <app-participant-form
-      [participant]="selectedParticipant"
-      (saveParticipant)="selectedParticipant ? updateParticipant($event) : addParticipant($event)"
-      (cancelEdit)="cancelParticipantEdit()">
-    </app-participant-form>
-
-    <ul>
-      <li *ngFor="let p of participants">
-        {{ p.name }} — {{ p.email }}
-        <button (click)="editParticipant(p)">Modifier</button>
-        <button (click)="deleteParticipant(p.id)">Supprimer</button>
-      </li>
-    </ul>
-  `
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
 })
 export class AppComponent {
 
@@ -84,20 +46,24 @@ export class AppComponent {
 
   /* === ÉVÉNEMENTS === */
 
-  addEvent(e: Event) {
-    e.id = this.nextEventId++;
-    this.events.push(e);
-    this.showNotif(`Événement "${e.title}" ajouté !`);
+  addEvent(e: any) {
+    const newEvent: Event = {
+      ...e,
+      id: this.nextEventId++
+    };
+    this.events.push(newEvent);
+    this.showNotif(`Événement "${newEvent.title}" ajouté !`);
   }
 
   editEvent(event: Event) {
     this.selectedEvent = { ...event };
   }
 
-  updateEvent(event: Event) {
-    this.events = this.events.map(e => e.id === event.id ? event : e);
+  updateEvent(event: any) {
+    const updatedEvent = event as Event;
+    this.events = this.events.map(e => e.id === updatedEvent.id ? updatedEvent : e);
     this.selectedEvent = null;
-    this.showNotif(`Événement "${event.title}" modifié !`);
+    this.showNotif(`Événement "${updatedEvent.title}" modifié !`);
   }
 
   deleteEvent(id: number) {

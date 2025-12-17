@@ -1,25 +1,17 @@
-<h2>Ajouter un Participant</h2>
+<h2>{{ participant ? 'Modifier un participant' : 'Ajouter un participant' }}</h2>
 
-<form (ngSubmit)="save()">
+<form (ngSubmit)="onSubmit()">
 
-  <div>
-    <label for="name">Nom :</label><br>
-    <input id="name" type="text" [(ngModel)]="participant.name" name="name" required placeholder="Entrez le nom">
-  </div>
-  <br>
+  <label for="name">Nom :</label>
+  <input id="name" type="text" [(ngModel)]="formData.name" name="name" required placeholder="Nom du participant">
 
-  <div>
-    <label for="email">Email :</label><br>
-    <input id="email" type="email" [(ngModel)]="participant.email" name="email" required placeholder="Entrez l'email">
-  </div>
-  <br>
+  <label for="email">Email :</label>
+  <input id="email" type="email" [(ngModel)]="formData.email" name="email" required placeholder="Email du participant">
 
-  <div>
-    <label for="phone">Téléphone :</label><br>
-    <input id="phone" type="text" [(ngModel)]="participant.phone" name="phone" placeholder="Entrez le numéro de téléphone">
-  </div>
-  <br>
+  <button type="submit">
+    {{ participant ? 'Modifier' : 'Ajouter' }}
+  </button>
 
-  <button type="submit">Ajouter</button>
+  <!-- Optional cancel button if needed, but not in original inline template. adding for better UX matching event form if possible? No, stick to inline logic first. -->
+
 </form>
-

@@ -12,23 +12,8 @@ export interface Participant {
   selector: 'app-participant-form',
   standalone: true,
   imports: [CommonModule, FormsModule],
-  template: `
-    <h3>{{ participant ? 'Modifier un participant' : 'Ajouter un participant' }}</h3>
-
-    <form (ngSubmit)="onSubmit()">
-
-      <label>Nom :</label>
-      <input type="text" [(ngModel)]="formData.name" name="name" required>
-
-      <label>Email :</label>
-      <input type="email" [(ngModel)]="formData.email" name="email" required>
-
-      <button type="submit">
-        {{ participant ? 'Modifier' : 'Ajouter' }}
-      </button>
-
-    </form>
-  `
+  templateUrl: './participant-form.component.html',
+  styleUrl: './participant-form.component.css'
 })
 export class ParticipantFormComponent {
 

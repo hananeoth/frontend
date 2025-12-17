@@ -33,4 +33,26 @@ export class EventFormComponent {
       this.date = this.event.date;
     }
   }
+
+  submit() {
+    const newEvent: EventItem = {
+      id: this.event?.id,
+      title: this.title,
+      description: this.description,
+      date: this.date
+    };
+    this.save.emit(newEvent);
+    this.reset();
+  }
+
+  cancel() {
+    this.cancelEdit.emit();
+    this.reset();
+  }
+
+  reset() {
+    this.title = '';
+    this.description = '';
+    this.date = '';
+  }
 }
